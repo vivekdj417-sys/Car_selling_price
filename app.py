@@ -5,38 +5,17 @@ import numpy as np
 
 app = Flask(__name__)
 
-MODEL_PATH = "RandomForestRegressor.pkl"
-MODEL = None
-
-FEATURE_ORDER = [
-    "name",
-    "year",
-    "km_driven",
-    "fuel",
-    "seller_type",
-    "transmission",
-    "owner",
-    "mileage",
-    "engine",
-    "max_power",
-    "torque",
-    "seats",
-    "age",
-    "km_per_year",
-    "power_per_torque",
-    "power_efficiency",
-    "torque_per_seat",
-]
-
-
+MODEL_PATH="RandomForestRegressor.pkl"
+MODEL=None
+FEATURE_ORDER=["name","year","km_driven","fuel","seller_type","transmission","owner","mileage","engine",
+"max_power","torque","seats","age","km_per_year","power_per_torque","power_efficiency","torque_per_seat",]
 def load_model():
     global MODEL
     with open(MODEL_PATH, "rb") as f:
-        MODEL = pickle.load(f)
-
+        MODEL=pickle.load(f)
 
 def map_fuel(value):
-    value = str(value).strip().lower()
+    value=str(value).strip().lower()
     if value in {"diesel"}:
         return 1
     if value in {"petrol"}:
@@ -45,9 +24,8 @@ def map_fuel(value):
         return 3
     return 4
 
-
 def map_seller(value):
-    value = str(value).strip().lower()
+    value=str(value).strip().lower()
     if value in {"individual"}:
         return 1
     if value in {"dealer"}:
@@ -56,7 +34,7 @@ def map_seller(value):
 
 
 def map_transmission(value):
-    value = str(value).strip().lower()
+    value= str(value).strip().lower()
     return 1 if value == "manual" else 2
 
 
