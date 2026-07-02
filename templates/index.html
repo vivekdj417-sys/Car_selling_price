@@ -1,0 +1,112 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Car Price Predictor</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}" />
+</head>
+<body>
+    <div class="page-shell">
+        <section class="hero-card">
+            <div class="hero-copy">
+                <p class="eyebrow">AI-powered valuation</p>
+                <h1>Predict your car's selling price with confidence</h1>
+                <p>Enter your car details below and get an estimated resale value using your trained machine learning model.</p>
+            </div>
+            <div class="hero-stats">
+                <div>
+                    <strong>Smart model</strong>
+                    <span>Random Forest Regressor</span>
+                </div>
+                <div>
+                    <strong>Instant output</strong>
+                    <span>Real-time prediction</span>
+                </div>
+            </div>
+        </section>
+
+        <section class="form-card">
+            <form method="post">
+                <div class="grid">
+                    <label>
+                        <span>Car Name</span>
+                        <input type="text" name="name" placeholder="Enter car name" required />
+                    </label>
+                    <label>
+                        <span>Year</span>
+                        <input type="number" name="year" min="1990" max="2030" required placeholder="Enter manufacturing year" />
+                    </label>
+                    <label>
+                        <span>Kilometers Driven</span>
+                        <input type="number" name="km_driven" min="0" required placeholder="Enter km driven" />
+                    </label>
+                    <label>
+                        <span>Fuel</span>
+                        <select name="fuel">
+                            <option value="Diesel">Diesel</option>
+                            <option value="Petrol" selected>Petrol</option>
+                            <option value="CNG">CNG</option>
+                        </select>
+                    </label>
+                    <label>
+                        <span>Seller Type</span>
+                        <select name="seller_type">
+                            <option value="Individual" selected>Individual</option>
+                            <option value="Dealer">Dealer</option>
+                        </select>
+                    </label>
+                    <label>
+                        <span>Transmission</span>
+                        <select name="transmission">
+                            <option value="Manual" selected>Manual</option>
+                            <option value="Automatic">Automatic</option>
+                        </select>
+                    </label>
+                    <label>
+                        <span>Owner</span>
+                        <select name="owner">
+                            <option value="First Owner" selected>First Owner</option>
+                            <option value="Second Owner">Second Owner</option>
+                            <option value="Third Owner">Third Owner</option>
+                        </select>
+                    </label>
+                    <label>
+                        <span>Mileage (kmpl)</span>
+                        <input type="text" name="mileage" required placeholder="Enter mileage" />
+                    </label>
+                    <label>
+                        <span>Engine (CC)</span>
+                        <input type="text" name="engine" required placeholder="Enter engine CC" />
+                    </label>
+                    <label>
+                        <span>Max Power (bhp)</span>
+                        <input type="text" name="max_power" required placeholder="Enter max power" />
+                    </label>
+                    <label>
+                        <span>Torque</span>
+                        <input type="text" name="torque" required placeholder="Enter torque" />
+                    </label>
+                    <label>
+                        <span>Seats</span>
+                        <input type="number" name="seats" min="2" max="10" required placeholder="Enter seats" />
+                    </label>
+                </div>
+
+                <button type="submit">Predict Price</button>
+            </form>
+
+            {% if error %}
+                <div class="result error">{{ error }}</div>
+            {% endif %}
+
+            {% if prediction is not none %}
+                <div class="result success">
+                    <p class="result-label">Estimated Selling Price</p>
+                    <h2>₹{{ "{:,.0f}".format(prediction) }}</h2>
+                </div>
+            {% endif %}
+        </section>
+    </div>
+</body>
+</html>
